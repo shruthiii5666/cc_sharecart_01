@@ -1,0 +1,1104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShareCart - B2B Surplus Marketplace</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-gradient: linear-gradient(135deg, #7c3aed 0%, #a855f7 100%);
+            --primary-dark: #7c3aed;
+            --primary-light: #a855f7;
+            --secondary: #14b8a6;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --background: #f8f7ff;
+            --surface: #ffffff;
+            --text-dark: #1f2937;
+            --text-medium: #374151;
+            --text-light: #6b7280;
+            --border: #e5e7eb;
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.1);
+            --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.15);
+            --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            font-family: 'Poppins', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--background);
+            color: var(--text-dark);
+        }
+
+        /* ===== HEADER ===== */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            padding: 1rem 1.5rem;
+            z-index: 999;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header-logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .header-title {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 1.3rem;
+            font-weight: 700;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .header-menu {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(124, 58, 237, 0.1);
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .header-menu:hover {
+            background: rgba(124, 58, 237, 0.2);
+        }
+
+        .header-menu svg {
+            width: 20px;
+            height: 20px;
+            stroke: var(--primary-dark);
+        }
+
+        /* ===== MAIN CONTAINER ===== */
+        .container {
+            margin-top: 70px;
+            min-height: calc(100vh - 140px);
+            padding-bottom: 80px;
+        }
+
+        /* ===== PAGE SECTIONS ===== */
+        .page {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ===== LOGIN PAGE ===== */
+        .login-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: calc(100vh - 140px);
+            padding: 2rem 1rem;
+        }
+
+        .login-card {
+            background: var(--surface);
+            border-radius: 16px;
+            padding: 2.5rem;
+            box-shadow: var(--shadow-lg);
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .login-card h2 {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: var(--text-dark);
+            font-size: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            font-size: 0.95rem;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary-dark);
+            box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.1);
+        }
+
+        .password-input-group {
+            position: relative;
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 12px;
+            top: 38px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--text-light);
+            padding: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .toggle-password:hover {
+            color: var(--primary-dark);
+        }
+
+        .error-message {
+            color: var(--danger);
+            font-size: 0.85rem;
+            margin-top: 0.3rem;
+            display: none;
+        }
+
+        .error-message.show {
+            display: block;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 0.75rem;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 1rem;
+        }
+
+        .btn-primary {
+            background: var(--primary-gradient);
+            color: white;
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+
+        .btn-secondary {
+            background-color: var(--secondary);
+            color: white;
+            margin-top: 0.5rem;
+        }
+
+        .btn-secondary:hover {
+            background-color: #0d9488;
+        }
+
+        .auth-link {
+            text-align: center;
+            margin-top: 1.5rem;
+            color: var(--text-medium);
+            font-size: 0.95rem;
+        }
+
+        .auth-link a {
+            color: var(--primary-dark);
+            text-decoration: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .auth-link a:hover {
+            color: var(--primary-light);
+            text-decoration: underline;
+        }
+
+        .forgot-password {
+            text-align: right;
+            margin-top: 0.5rem;
+        }
+
+        .forgot-password a {
+            color: var(--primary-dark);
+            text-decoration: none;
+            font-size: 0.85rem;
+            cursor: pointer;
+        }
+
+        /* ===== DASHBOARD PAGE ===== */
+        .dashboard-container {
+            padding: 2rem 1rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .search-section {
+            margin-bottom: 2rem;
+        }
+
+        .search-bar {
+            position: relative;
+        }
+
+        .search-bar input {
+            width: 100%;
+            padding: 0.75rem 1rem 0.75rem 2.5rem;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .search-bar input:focus {
+            outline: none;
+            border-color: var(--primary-dark);
+            box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.1);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-light);
+            pointer-events: none;
+        }
+
+        .filter-section {
+            margin-bottom: 2rem;
+        }
+
+        .filter-label {
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 1rem;
+            display: block;
+            font-size: 0.95rem;
+        }
+
+        .filter-buttons {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 0.6rem 1.2rem;
+            border: 2px solid var(--border);
+            background: var(--surface);
+            color: var(--text-dark);
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .filter-btn:hover {
+            border-color: var(--primary-dark);
+            color: var(--primary-dark);
+        }
+
+        .filter-btn.active {
+            background: var(--primary-gradient);
+            color: white;
+            border-color: var(--primary-dark);
+        }
+
+        .products-section {
+            margin-top: 2rem;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+
+        @media (min-width: 640px) {
+            .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .products-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .product-card {
+            background: var(--surface);
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow-sm);
+            transition: all 0.3s ease;
+            border-left: 4px solid var(--primary-dark);
+            cursor: pointer;
+        }
+
+        .product-card:hover {
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-4px);
+        }
+
+        .product-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+            gap: 1rem;
+        }
+
+        .product-name {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            flex: 1;
+        }
+
+        .expiry-badge {
+            padding: 0.35rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .expiry-badge.safe {
+            background-color: rgba(16, 185, 129, 0.2);
+            color: #065f46;
+        }
+
+        .expiry-badge.warning {
+            background-color: rgba(245, 158, 11, 0.2);
+            color: #92400e;
+        }
+
+        .product-detail {
+            font-size: 0.9rem;
+            color: var(--text-medium);
+            margin-bottom: 0.5rem;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .product-detail-label {
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 3rem 1rem;
+            color: var(--text-light);
+        }
+
+        .empty-state h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-medium);
+        }
+
+        /* ===== BOTTOM NAVIGATION ===== */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--surface);
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            height: 70px;
+            z-index: 99;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .nav-item {
+            flex: 1;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0.3rem;
+            cursor: pointer;
+            text-decoration: none;
+            color: var(--text-light);
+            font-size: 0.75rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            background: none;
+            position: relative;
+        }
+
+        .nav-item:hover {
+            color: var(--primary-dark);
+        }
+
+        .nav-item.active {
+            color: var(--primary-dark);
+        }
+
+        .nav-item.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--primary-gradient);
+            border-radius: 2px;
+        }
+
+        .nav-icon {
+            width: 24px;
+            height: 24px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 2;
+        }
+
+        .nav-label {
+            margin-top: 0.2rem;
+        }
+
+        /* ===== PLACEHOLDER PAGES ===== */
+        .placeholder-page {
+            padding: 2rem 1rem;
+            text-align: center;
+            color: var(--text-light);
+        }
+
+        .placeholder-page h2 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 640px) {
+            .header-title {
+                display: none;
+            }
+
+            .login-card {
+                padding: 1.5rem;
+            }
+
+            .dashboard-container {
+                padding: 1rem;
+            }
+
+            .filter-buttons {
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+                padding-bottom: 0.5rem;
+            }
+        }
+
+        @media (min-width: 768px) {
+            .header-title {
+                display: block;
+            }
+
+            .login-card {
+                max-width: 450px;
+                padding: 3rem;
+            }
+
+            .dashboard-container {
+                padding: 2rem;
+            }
+        }
+
+        /* ===== ANIMATIONS ===== */
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .product-card {
+            animation: slideUp 0.3s ease forwards;
+        }
+
+        .product-card:nth-child(n+2) {
+            animation-delay: calc((var(--index, 0) + 1) * 0.05s);
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header class="header">
+        <div class="header-logo">🛒</div>
+        <div class="header-title">ShareCart</div>
+        <button class="header-menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <line x1="3" y1="12" x2="21" y2="12"></line>
+                <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+        </button>
+    </header>
+
+    <!-- MAIN CONTAINER -->
+    <main class="container">
+        <!-- LOGIN PAGE -->
+        <div id="loginPage" class="page active">
+            <div class="login-container">
+                <div class="login-card">
+                    <h2>Login to ShareCart</h2>
+                    <form id="loginForm">
+                        <div class="form-group">
+                            <label for="loginPhone">Phone Number</label>
+                            <input 
+                                type="tel" 
+                                id="loginPhone" 
+                                name="phone" 
+                                placeholder="+91 98765 43210" 
+                                required
+                            >
+                            <div class="error-message" id="loginPhoneError"></div>
+                        </div>
+
+                        <div class="form-group password-input-group">
+                            <label for="loginPassword">Password</label>
+                            <input 
+                                type="password" 
+                                id="loginPassword" 
+                                name="password" 
+                                placeholder="Enter your password" 
+                                required
+                            >
+                            <button type="button" class="toggle-password" onclick="togglePassword('loginPassword')">
+                                <span>👁️</span>
+                            </button>
+                            <div class="error-message" id="loginPasswordError"></div>
+                        </div>
+
+                        <div class="forgot-password">
+                            <a href="#">Forgot Password?</a>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">Login</button>
+                    </form>
+
+                    <div class="auth-link">
+                        Don't have an account? 
+                        <a onclick="switchPage('signupPage')">Sign Up</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SIGN-UP PAGE -->
+        <div id="signupPage" class="page">
+            <div class="login-container">
+                <div class="login-card">
+                    <h2>Create Your Account</h2>
+                    <form id="signupForm">
+                        <div class="form-group">
+                            <label for="signupPhone">Phone Number</label>
+                            <input 
+                                type="tel" 
+                                id="signupPhone" 
+                                name="phone" 
+                                placeholder="+91 98765 43210" 
+                                required
+                            >
+                            <div class="error-message" id="signupPhoneError"></div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="signupShop">Shop Name</label>
+                            <input 
+                                type="text" 
+                                id="signupShop" 
+                                name="shopName" 
+                                placeholder="Your shop name" 
+                                required
+                            >
+                            <div class="error-message" id="signupShopError"></div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="signupLocation">Location</label>
+                            <input 
+                                type="text" 
+                                id="signupLocation" 
+                                name="location" 
+                                placeholder="City, State" 
+                                required
+                            >
+                            <div class="error-message" id="signupLocationError"></div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="signupCategory">Category</label>
+                            <select id="signupCategory" name="category" required>
+                                <option value="">Select a category</option>
+                                <option value="Vegetables">Vegetables</option>
+                                <option value="Fruits">Fruits</option>
+                                <option value="Bakery">Bakery</option>
+                                <option value="Dairy">Dairy</option>
+                                <option value="Packaged">Packaged</option>
+                            </select>
+                            <div class="error-message" id="signupCategoryError"></div>
+                        </div>
+
+                        <div class="form-group password-input-group">
+                            <label for="signupPassword">Password</label>
+                            <input 
+                                type="password" 
+                                id="signupPassword" 
+                                name="password" 
+                                placeholder="At least 6 characters" 
+                                required
+                            >
+                            <button type="button" class="toggle-password" onclick="togglePassword('signupPassword')">
+                                <span>👁️</span>
+                            </button>
+                            <div class="error-message" id="signupPasswordError"></div>
+                        </div>
+
+                        <div class="form-group password-input-group">
+                            <label for="signupConfirm">Confirm Password</label>
+                            <input 
+                                type="password" 
+                                id="signupConfirm" 
+                                name="confirm" 
+                                placeholder="Re-enter password" 
+                                required
+                            >
+                            <button type="button" class="toggle-password" onclick="togglePassword('signupConfirm')">
+                                <span>👁️</span>
+                            </button>
+                            <div class="error-message" id="signupConfirmError"></div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">Create Account</button>
+                    </form>
+
+                    <div class="auth-link">
+                        Already have an account? 
+                        <a onclick="switchPage('loginPage')">Login</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- DASHBOARD PAGE -->
+        <div id="dashboardPage" class="page">
+
+            <div class="dashboard-container">
+                <!-- SEARCH SECTION -->
+                <section class="search-section">
+                    <div class="search-bar">
+                        <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <path d="m21 21-4.35-4.35"></path>
+                        </svg>
+                        <input 
+                            type="text" 
+                            id="searchInput" 
+                            placeholder="Search products..." 
+                            onkeyup="applyFilters()"
+                        >
+                    </div>
+                </section>
+
+                <!-- FILTER SECTION -->
+                <section class="filter-section">
+                    <label class="filter-label">Filter by Category:</label>
+                    <div class="filter-buttons">
+                        <button class="filter-btn active" data-category="All" onclick="setCategory('All')">All Products</button>
+                        <button class="filter-btn" data-category="Vegetables" onclick="setCategory('Vegetables')">Vegetables</button>
+                        <button class="filter-btn" data-category="Fruits" onclick="setCategory('Fruits')">Fruits</button>
+                        <button class="filter-btn" data-category="Bakery" onclick="setCategory('Bakery')">Bakery</button>
+                        <button class="filter-btn" data-category="Dairy" onclick="setCategory('Dairy')">Dairy</button>
+                        <button class="filter-btn" data-category="Packaged" onclick="setCategory('Packaged')">Packaged</button>
+                    </div>
+                </section>
+
+                <!-- PRODUCTS SECTION -->
+                <section class="products-section">
+                    <div id="productsContainer" class="products-grid">
+                        <!-- Products will be rendered here -->
+                    </div>
+                </section>
+            </div>
+        </div>
+
+        <!-- MY PRODUCTS PAGE -->
+        <div id="myProductsPage" class="page">
+            <div class="placeholder-page">
+                <h2>My Products</h2>
+                <p>Your listings will appear here</p>
+            </div>
+        </div>
+
+        <!-- CHAT PAGE -->
+        <div id="chatPage" class="page">
+            <div class="placeholder-page">
+                <h2>Messages</h2>
+                <p>Chat with buyers and sellers</p>
+            </div>
+        </div>
+
+        <!-- CREATE PAGE -->
+        <div id="createPage" class="page">
+            <div class="placeholder-page">
+                <h2>Create Listing</h2>
+                <p>List your surplus items here</p>
+            </div>
+        </div>
+
+        <!-- PROFILE PAGE -->
+        <div id="profilePage" class="page">
+            <div class="placeholder-page">
+                <h2>Profile</h2>
+                <p>Your account information</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- BOTTOM NAVIGATION -->
+    <nav class="bottom-nav">
+        <button class="nav-item active" onclick="switchPage('dashboardPage', this)">
+            <svg class="nav-icon" viewBox="0 0 24 24">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                <polyline points="9 22 9 12 15 12 15 22"></polyline>
+            </svg>
+            <span class="nav-label">Home</span>
+        </button>
+        <button class="nav-item" onclick="switchPage('myProductsPage', this)">
+            <svg class="nav-icon" viewBox="0 0 24 24">
+                <circle cx="9" cy="21" r="1"></circle>
+                <circle cx="20" cy="21" r="1"></circle>
+                <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+            </svg>
+            <span class="nav-label">My Products</span>
+        </button>
+        <button class="nav-item" onclick="switchPage('chatPage', this)">
+            <svg class="nav-icon" viewBox="0 0 24 24">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+            </svg>
+            <span class="nav-label">Chat</span>
+        </button>
+        <button class="nav-item" onclick="switchPage('createPage', this)">
+            <svg class="nav-icon" viewBox="0 0 24 24">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+            <span class="nav-label">Create</span>
+        </button>
+        <button class="nav-item" onclick="switchPage('profilePage', this)">
+            <svg class="nav-icon" viewBox="0 0 24 24">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+            <span class="nav-label">Profile</span>
+        </button>
+    </nav>
+
+    <script>
+        // ===== PRODUCT DATA =====
+        const products = [
+            { name: "Carrots", category: "Vegetables", expiry: "2026-04-16", seller: "Fresh Farm", status: "safe" },
+            { name: "Tomatoes", category: "Vegetables", expiry: "2026-04-15", seller: "Village Produce", status: "warning" },
+            { name: "Bread", category: "Bakery", expiry: "2026-04-15", seller: "Bake House", status: "warning" },
+            { name: "Milk", category: "Dairy", expiry: "2026-04-15", seller: "Dairy Hub", status: "warning" },
+            { name: "Apples", category: "Fruits", expiry: "2026-04-20", seller: "Orchard Fresh", status: "safe" },
+            { name: "Yogurt", category: "Dairy", expiry: "2026-04-22", seller: "Dairy Hub", status: "safe" },
+            { name: "Pastries", category: "Bakery", expiry: "2026-04-16", seller: "Sweet Bakery", status: "safe" },
+            { name: "Oranges", category: "Fruits", expiry: "2026-04-25", seller: "Orchard Fresh", status: "safe" },
+            { name: "Cereal Box", category: "Packaged", expiry: "2026-05-15", seller: "Grocery Plus", status: "safe" },
+            { name: "Spinach", category: "Vegetables", expiry: "2026-04-17", seller: "Fresh Farm", status: "safe" },
+            { name: "Bananas", category: "Fruits", expiry: "2026-04-18", seller: "Fruit Market", status: "safe" },
+            { name: "Cheese", category: "Dairy", expiry: "2026-04-20", seller: "Dairy Hub", status: "safe" },
+            { name: "Cookies", category: "Packaged", expiry: "2026-05-10", seller: "Bake House", status: "safe" },
+            { name: "Lettuce", category: "Vegetables", expiry: "2026-04-14", seller: "Fresh Farm", status: "warning" },
+            { name: "Rice Bag", category: "Packaged", expiry: "2026-06-15", seller: "Grocery Plus", status: "safe" }
+        ];
+
+        let currentCategory = "All";
+        let isLoggedIn = false;
+        let currentUser = null;
+
+        document.addEventListener('DOMContentLoaded', function() {
+            setupEventListeners();
+            showLoginPage();
+        });
+
+        function setupEventListeners() {
+            document.getElementById('loginForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                handleLogin();
+            });
+            document.getElementById('signupForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                handleSignup();
+            });
+        }
+
+        function handleLogin() {
+            const phone = document.getElementById('loginPhone').value;
+            const password = document.getElementById('loginPassword').value;
+            clearErrors('login');
+            let isValid = true;
+
+            if (!phone.trim()) {
+                showError('loginPhoneError', 'Phone number is required');
+                isValid = false;
+            } else if (!/^\+?[\d\s\-()]{10,}$/.test(phone)) {
+                showError('loginPhoneError', 'Please enter a valid phone number');
+                isValid = false;
+            }
+
+            if (!password) {
+                showError('loginPasswordError', 'Password is required');
+                isValid = false;
+            } else if (password.length < 6) {
+                showError('loginPasswordError', 'Password must be at least 6 characters');
+                isValid = false;
+            }
+
+            if (isValid) {
+                isLoggedIn = true;
+                currentUser = { phone };
+                document.getElementById('loginForm').reset();
+                switchPage('dashboardPage');
+                renderProducts(products);
+            }
+        }
+
+        function handleSignup() {
+            const phone = document.getElementById('signupPhone').value;
+            const shopName = document.getElementById('signupShop').value;
+            const location = document.getElementById('signupLocation').value;
+            const category = document.getElementById('signupCategory').value;
+            const password = document.getElementById('signupPassword').value;
+            const confirm = document.getElementById('signupConfirm').value;
+            clearErrors('signup');
+            let isValid = true;
+
+            if (!phone.trim()) {
+                showError('signupPhoneError', 'Phone number is required');
+                isValid = false;
+            } else if (!/^\+?[\d\s\-()]{10,}$/.test(phone)) {
+                showError('signupPhoneError', 'Please enter a valid phone number');
+                isValid = false;
+            }
+
+            if (!shopName.trim()) {
+                showError('signupShopError', 'Shop name is required');
+                isValid = false;
+            }
+
+            if (!location.trim()) {
+                showError('signupLocationError', 'Location is required');
+                isValid = false;
+            }
+
+            if (!category) {
+                showError('signupCategoryError', 'Please select a category');
+                isValid = false;
+            }
+
+            if (!password) {
+                showError('signupPasswordError', 'Password is required');
+                isValid = false;
+            } else if (password.length < 6) {
+                showError('signupPasswordError', 'Password must be at least 6 characters');
+                isValid = false;
+            }
+
+            if (password !== confirm) {
+                showError('signupConfirmError', 'Passwords do not match');
+                isValid = false;
+            }
+
+            if (isValid) {
+                isLoggedIn = true;
+                currentUser = { phone, shopName, location, category };
+                document.getElementById('signupForm').reset();
+                switchPage('dashboardPage');
+                renderProducts(products);
+            }
+        }
+
+        function switchPage(pageId, navButton = null) {
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => page.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+
+            if (navButton) {
+                document.querySelectorAll('.nav-item').forEach(btn => btn.classList.remove('active'));
+                navButton.classList.add('active');
+            }
+            window.scrollTo(0, 0);
+        }
+
+        function showLoginPage() {
+            if (!isLoggedIn) {
+                switchPage('loginPage');
+            } else {
+                switchPage('dashboardPage');
+            }
+        }
+
+        function renderProducts(filteredProducts = products) {
+            const container = document.getElementById('productsContainer');
+            container.innerHTML = '';
+
+            if (filteredProducts.length === 0) {
+                container.innerHTML = '<div class="empty-state" style="grid-column: 1/-1;"><h3>No products found</h3><p>Try adjusting your filters or search</p></div>';
+                return;
+            }
+
+            filteredProducts.forEach((product, index) => {
+                const card = document.createElement('div');
+                card.className = 'product-card';
+                card.style.setProperty('--index', index);
+                const expiryBadgeClass = product.status === 'safe' ? 'safe' : 'warning';
+                const expiryLabel = product.status === 'safe' ? 'Safe' : 'Expiring Soon';
+                card.innerHTML = `
+                    <div class="product-header">
+                        <div class="product-name">${escapeHTML(product.name)}</div>
+                        <div class="expiry-badge ${expiryBadgeClass}">${expiryLabel}</div>
+                    </div>
+                    <div class="product-detail">
+                        <span class="product-detail-label">Seller:</span>
+                        <span>${escapeHTML(product.seller)}</span>
+                    </div>
+                    <div class="product-detail">
+                        <span class="product-detail-label">Category:</span>
+                        <span>${escapeHTML(product.category)}</span>
+                    </div>
+                    <div class="product-detail">
+                        <span class="product-detail-label">Expiry:</span>
+                        <span>${formatDate(product.expiry)}</span>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function setCategory(category) {
+            currentCategory = category;
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.getAttribute('data-category') === category) {
+                    btn.classList.add('active');
+                }
+            });
+            applyFilters();
+        }
+
+        function applyFilters() {
+            const searchQuery = document.getElementById('searchInput').value.toLowerCase();
+            let filtered = products.filter(product => {
+                const matchCategory = currentCategory === 'All' || product.category === currentCategory;
+                const matchSearch = 
+                    product.name.toLowerCase().includes(searchQuery) ||
+                    product.seller.toLowerCase().includes(searchQuery) ||
+                    product.category.toLowerCase().includes(searchQuery);
+                return matchCategory && matchSearch;
+            });
+            renderProducts(filtered);
+        }
+
+        function togglePassword(fieldId) {
+            const field = document.getElementById(fieldId);
+            field.type = field.type === 'password' ? 'text' : 'password';
+        }
+
+        function showError(elementId, message) {
+            const errorElement = document.getElementById(elementId);
+            errorElement.textContent = message;
+            errorElement.classList.add('show');
+        }
+
+        function clearErrors(type) {
+            const prefix = type === 'login' ? 'login' : 'signup';
+            document.querySelectorAll(`[id^="${prefix}"][id$="Error"]`).forEach(el => {
+                el.classList.remove('show');
+                el.textContent = '';
+            });
+        }
+
+        function formatDate(dateString) {
+            const options = { year: 'numeric', month: 'short', day: 'numeric' };
+            return new Date(dateString).toLocaleDateString('en-IN', options);
+        }
+
+        function escapeHTML(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+    </script>
+</body>
+</html>
